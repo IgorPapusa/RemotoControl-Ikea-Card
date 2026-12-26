@@ -1,4 +1,4 @@
-// ikea-remote-control-card v1.0.0: scegli cosa fa ogni tasto del telecomando IKEA (1/2/3 tocchi + tenuto premuto)
+// ikea-remote-control-card v1.0.3: scegli cosa fa ogni tasto del telecomando IKEA (1/2/3 tocchi + tenuto premuto)
 // Ogni slot è un input_text (input_text.tlc_<tasto>_<1|2|3|hold>) con formato "azione|entità,entità" (azione: toggle, on, off)
 // Config: title, layout ('tabs' per mobile, 'grid' per desktop), prefix, script
 (() => {
