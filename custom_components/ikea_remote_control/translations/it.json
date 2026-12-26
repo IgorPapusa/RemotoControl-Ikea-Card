@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "IKEA Remote Control",
+        "description": "Indica il nome del telecomando come appare in Zigbee2MQTT (per esempio T. Ikea 1) e a quale slot appartiene.",
+        "data": {
+          "remote_name": "Nome in Zigbee2MQTT",
+          "prefix": "Tipo di telecomando"
+        }
+      }
+    },
+    "error": {
+      "name_required": "Il nome è obbligatorio."
+    },
+    "abort": {
+      "already_configured": "Questo tipo di telecomando è già configurato."
+    }
+  }
+}
