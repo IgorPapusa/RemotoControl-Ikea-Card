@@ -1,4 +1,4 @@
-// igor-telecomando-card v1.0.1: scegli cosa fa ogni tasto del telecomando IKEA (1/2/3 tocchi + tenuto premuto)
+// igor-telecomando-card v1.0.0: scegli cosa fa ogni tasto del telecomando IKEA (1/2/3 tocchi + tenuto premuto)
 // Ogni slot è un input_text (input_text.tlc_<tasto>_<1|2|3|hold>) con formato "azione|entità,entità" (azione: toggle, on, off)
 // Config: title, layout ('tabs' per mobile, 'grid' per desktop), prefix, script
 (() => {
@@ -24,7 +24,7 @@
   ];
   const DOMS = ['light', 'switch'];
   const REMOTES = [
-    { id: 'ikea', name: 'Telecomando IKEA', short: 'IKEA', prefix: 'input_text.tlc_', image: 'https://www.zigbee2mqtt.io/images/devices/E1524-E1810.png', buttons: BTN_IKEA, presses: PRS_IKEA, box: [130, 130], hs: { centrale: [44, 50], su: [43, 11], giu: [43, 89], sinistra: [10, 50], destra: [75, 50] }, note: 'Il singolo tocco parte dopo circa mezzo secondo se esistono anche 2 o 3 tocchi.' },
+    { id: 'ikea', name: 'Telecomando IKEA 1', short: 'IKEA 1', prefix: 'input_text.tlc_', image: 'https://www.zigbee2mqtt.io/images/devices/E1524-E1810.png', buttons: BTN_IKEA, presses: PRS_IKEA, box: [130, 130], hs: { centrale: [44, 50], su: [43, 11], giu: [43, 89], sinistra: [10, 50], destra: [75, 50] }, note: 'Il singolo tocco parte dopo circa mezzo secondo se esistono anche 2 o 3 tocchi.' },
     { id: 'ikea2', name: 'Telecomando IKEA 2', short: 'IKEA 2', prefix: 'input_text.tlc2_', image: 'https://www.zigbee2mqtt.io/images/devices/E1524-E1810.png', buttons: BTN_IKEA, presses: PRS_IKEA, box: [130, 130], hs: { centrale: [44, 50], su: [43, 11], giu: [43, 89], sinistra: [10, 50], destra: [75, 50] }, note: 'Il singolo tocco parte dopo circa mezzo secondo se esistono anche 2 o 3 tocchi.' },
     { id: 'tuya4', name: 'Telecomando 4 tasti', short: '4 tasti', prefix: 'input_text.tlc4_', image: 'https://www.zigbee2mqtt.io/images/devices/_TZ3000_mh9px7cq.png', buttons: [{ id: '1', name: '', icon: '1' }, { id: '2', name: '', icon: '2' }, { id: '3', name: '', icon: '3' }, { id: '4', name: '', icon: '4' }], presses: [{ k: 'single', l: '1 tocco' }, { k: 'double', l: '2 tocchi' }, { k: 'hold', l: 'Tenuto premuto' }], box: [64, 130], zoom: 1.7, note: 'Tocco singolo, doppio e tenuto sono riconosciuti direttamente dal telecomando.' },
   ];
@@ -159,7 +159,7 @@
 
   class IgorTelecomandoCard extends HTMLElement {
     setConfig(c) {
-      this._c = Object.assign({ title: 'Telecomandi', layout: 'tabs', prefix: 'input_text.tlc_', script: 'script.telecomando_esegui_slot', remote: 'Telecomando IKEA', image: '' }, c || {});
+      this._c = Object.assign({ title: 'Telecomandi', layout: 'tabs', prefix: 'input_text.tlc_', script: 'script.telecomando_esegui_slot', remote: 'Telecomando IKEA 1', image: '' }, c || {});
       let sv = ''; try { sv = localStorage.getItem('igor-tlc-rem') || ''; } catch (e) {}
       this._rid = this._rid || (REMOTES.some((r) => r.id === sv) ? sv : 'ikea');
       this._tab = this._tab || this._rm().buttons[0].id;
@@ -331,7 +331,7 @@
       ov.className = 'ov';
       ov.innerHTML = `<div class="dlg"><div class="dh"><span>Come funziona</span><button data-a="close">×</button></div><div class="infb">
         <p>Qui scegli <b>cosa fa ogni tasto</b> dei tuoi telecomandi. Ogni modifica si salva da sola e vale subito.</p>
-        <p><b>1. Telecomando.</b> I pulsanti in alto (IKEA, IKEA 2, 4 tasti) cambiano telecomando.</p>
+        <p><b>1. Telecomando.</b> I pulsanti in alto (IKEA 1, IKEA 2, 4 tasti) cambiano telecomando.</p>
         <p><b>2. Tasto.</b> Scegli il tasto dalle schede (o dalle colonne su desktop).</p>
         <p><b>3. Tipo di pressione.</b> Ogni tasto ha più riquadri: 1 tocco, 2 tocchi, (3 tocchi sull'IKEA) e tenuto premuto. Ognuno fa una cosa diversa.</p>
         <p><b>4. Dispositivi.</b> Con "+ Dispositivo" aggiungi le luci da comandare (anche più di una, vanno insieme). Con la × le togli. Se un riquadro è vuoto, quella pressione non fa niente.</p>
