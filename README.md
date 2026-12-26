@@ -1,4 +1,4 @@
-# Card Telecomandi IKEA
+# IKEA Remote Control
 
 Card Lovelace per scegliere cosa fa ogni tasto dei telecomandi IKEA (1, 2 e 3 tocchi, tenuto premuto), con il telecomando 4 tasti Tuya.
 
@@ -9,14 +9,14 @@ Card Lovelace per scegliere cosa fa ogni tasto dei telecomandi IKEA (1, 2 e 3 to
 3. In `configuration.yaml` aggiungi:
 
 ```yaml
-igor_telecomando:
+ikea_remote_control:
 ```
 
 4. Riavvia di nuovo Home Assistant e svuota la cache del browser (Ctrl+Shift+R).
 5. Aggiungi la card alla dashboard:
 
 ```yaml
-type: custom:igor-telecomando-card
+type: custom:ikea-remote-control-card
 title: Telecomandi
 layout: grid
 ```

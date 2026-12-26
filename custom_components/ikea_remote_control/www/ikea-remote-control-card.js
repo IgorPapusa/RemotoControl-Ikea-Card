@@ -1,4 +1,4 @@
-// igor-telecomando-card v1.0.0: scegli cosa fa ogni tasto del telecomando IKEA (1/2/3 tocchi + tenuto premuto)
+// ikea-remote-control-card v1.0.0: scegli cosa fa ogni tasto del telecomando IKEA (1/2/3 tocchi + tenuto premuto)
 // Ogni slot è un input_text (input_text.tlc_<tasto>_<1|2|3|hold>) con formato "azione|entità,entità" (azione: toggle, on, off)
 // Config: title, layout ('tabs' per mobile, 'grid' per desktop), prefix, script
 (() => {
@@ -157,10 +157,10 @@
     .infb b { color:#ffb300; }
   `;
 
-  class IgorTelecomandoCard extends HTMLElement {
+  class IkeaRemoteControlCard extends HTMLElement {
     setConfig(c) {
       this._c = Object.assign({ title: 'Telecomandi', layout: 'tabs', prefix: 'input_text.tlc_', script: 'script.telecomando_esegui_slot', remote: 'Telecomando IKEA 1', image: '' }, c || {});
-      let sv = ''; try { sv = localStorage.getItem('igor-tlc-rem') || ''; } catch (e) {}
+      let sv = ''; try { sv = localStorage.getItem('ikea-remote-rem') || ''; } catch (e) {}
       this._rid = this._rid || (REMOTES.some((r) => r.id === sv) ? sv : 'ikea');
       this._tab = this._tab || this._rm().buttons[0].id;
       this._pa = this._pa || {};
@@ -179,7 +179,7 @@
           const i = REMOTES.findIndex((r) => r.id === this._rid);
           const n = (i + (dx < 0 ? 1 : -1) + REMOTES.length) % REMOTES.length;
           this._rid = REMOTES[n].id; this._tab = REMOTES[n].buttons[0].id;
-          try { localStorage.setItem('igor-tlc-rem', this._rid); } catch (err) {}
+          try { localStorage.setItem('ikea-remote-rem', this._rid); } catch (err) {}
           this._render();
         }, { passive: true });
       }
@@ -298,7 +298,7 @@
         this._rt = setTimeout(() => { this._ring = false; if (this.shadowRoot) this.shadowRoot.querySelectorAll('.hs.on').forEach((x) => x.classList.remove('on')); }, 3000);
         this._render(); return;
       }
-      if (a === 'rem') { this._rid = t.dataset.v; this._tab = this._rm().buttons[0].id; try { localStorage.setItem('igor-tlc-rem', this._rid); } catch (err) {} this._render(); return; }
+      if (a === 'rem') { this._rid = t.dataset.v; this._tab = this._rm().buttons[0].id; try { localStorage.setItem('ikea-remote-rem', this._rid); } catch (err) {} this._render(); return; }
       if (a === 'test') { this._hass.callService('script', this._c.script.split('.')[1], { slot }); return; }
       if (a === 'act') { const { ents } = this._parse(slot); if (ents.length) this._write(slot, t.dataset.v, ents); else { this._pa[slot] = t.dataset.v; this._render(); } return; }
       if (a === 'rm') { const { act, ents } = this._parse(slot); this._write(slot, act, ents.filter((x) => x !== t.dataset.ent)); return; }
@@ -368,7 +368,7 @@
     }
   }
 
-  if (!customElements.get('igor-telecomando-card')) customElements.define('igor-telecomando-card', IgorTelecomandoCard);
+  if (!customElements.get('ikea-remote-control-card')) customElements.define('ikea-remote-control-card', IkeaRemoteControlCard);
   window.customCards = window.customCards || [];
-  window.customCards.push({ type: 'igor-telecomando-card', name: 'Igor Telecomando', description: 'Configura le azioni dei tasti del telecomando IKEA' });
+  window.customCards.push({ type: 'ikea-remote-control-card', name: 'IKEA Remote Control', description: 'Configura le azioni dei tasti del telecomando IKEA' });
 })();
