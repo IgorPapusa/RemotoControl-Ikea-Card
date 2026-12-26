@@ -1,13 +1,13 @@
-// ikea-remote-control-card v1.0.3: scegli cosa fa ogni tasto del telecomando IKEA (1/2/3 tocchi + tenuto premuto)
-// Ogni slot è un input_text (input_text.tlc_<tasto>_<1|2|3|hold>) con formato "azione|entità,entità" (azione: toggle, on, off)
+// ikea-remote-control-card v1.0.0: scegli cosa fa ogni tasto del telecomando IKEA (1/2/3 tocchi + tenuto premuto)
+// Ogni slot \u00E8 un input_text (input_text.tlc_<tasto>_<1|2|3|hold>) con formato "azione|entit\u00E0,entit\u00E0" (azione: toggle, on, off)
 // Config: title, layout ('tabs' per mobile, 'grid' per desktop), prefix, script
 (() => {
   const BTN_IKEA = [
-    { id: 'centrale', name: '', icon: '⏻' },
-    { id: 'su', name: 'Su (+)', icon: '🔆' },
-    { id: 'giu', name: 'Giù (−)', icon: '🔅' },
-    { id: 'sinistra', name: 'Sinistra', icon: '◀' },
-    { id: 'destra', name: 'Destra', icon: '▶' },
+    { id: 'centrale', name: '', icon: '\u23FB' },
+    { id: 'su', name: 'Su (+)', icon: '\uD83D\uDD06' },
+    { id: 'giu', name: 'Gi\u00F9 (\u2212)', icon: '\uD83D\uDD05' },
+    { id: 'sinistra', name: 'Sinistra', icon: '\u25C0' },
+    { id: 'destra', name: 'Destra', icon: '\u25B6' },
   ];
   const PRS_IKEA = [
     { k: '1', l: '1 tocco' },
@@ -235,10 +235,10 @@
       const lk = !this._unl[eid];
       const chips = ents.map((e) => {
         const on = this._hass.states[e] && this._hass.states[e].state === 'on';
-        return `<span class="chip"><i class="dot ${on ? 'on' : ''}"></i>${esc(this._name(e))}${lk ? '' : `<b data-a="rm" data-slot="${esc(eid)}" data-ent="${esc(e)}" title="Rimuovi">×</b>`}</span>`;
+        return `<span class="chip"><i class="dot ${on ? 'on' : ''}"></i>${esc(this._name(e))}${lk ? '' : `<b data-a="rm" data-slot="${esc(eid)}" data-ent="${esc(e)}" title="Rimuovi">\u00D7</b>`}</span>`;
       }).join('');
       return `<div class="slot">
-        <div class="sh"><span class="sl">${esc(p.l)}</span><span class="hb"><button class="mini" data-a="lock" data-slot="${esc(eid)}" title="${lk ? 'Sblocca la modifica' : 'Blocca'}">${lk ? '🔒' : '🔓'}</button><button class="mini" data-a="test" data-slot="${esc(eid)}" title="Esegui ora">▶ Prova</button></span></div>
+        <div class="sh"><span class="sl">${esc(p.l)}</span><span class="hb"><button class="mini" data-a="lock" data-slot="${esc(eid)}" title="${lk ? 'Sblocca la modifica' : 'Blocca'}">${lk ? '\uD83D\uDD12' : '\uD83D\uDD13'}</button><button class="mini" data-a="test" data-slot="${esc(eid)}" title="Esegui ora">\u25B6 Prova</button></span></div>
         <div class="seg ${lk ? 'lkd' : ''}">${ACTS.map((a) => `<button class="${a.k === act ? 'on' : ''}" data-a="act" data-slot="${esc(eid)}" data-v="${a.k}">${a.l}</button>`).join('')}</div>
         <div class="chips">${chips}${ents.length ? '' : '<span class="empty">Nessuna azione</span>'}${lk ? '' : `<button class="add" data-a="add" data-slot="${esc(eid)}">+ Dispositivo</button>`}</div>
       </div>`;
@@ -250,12 +250,12 @@
       if (img) return `<div class="${rmi.buttons.length === 5 ? 'rt' : ''}" style="width:100%;height:100%;position:relative;animation-delay:-${((Date.now() / 1000) % 8).toFixed(2)}s"><img src="${esc(img)}" alt="" style="object-fit:contain;transform:scale(${rmi.zoom || 1})">${Object.keys(rmi.hs || {}).map((id) => `<div class="hs ${id === this._tab && this._ring ? 'on' : ''}" data-a="tab" data-v="${id}" style="left:${rmi.hs[id][0]}%;top:${rmi.hs[id][1]}%"></div>`).join('')}</div>`;
       const grid = this._c.layout === 'grid';
       const btn = (id, x, y, r, t) => `<g class="b ${!grid && id === this._tab ? 'on' : ''}" data-a="tab" data-v="${id}"><circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y}">${t}</text></g>`;
-      return `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" fill="#efece6" stroke="#cfcabd" stroke-width="2"/>${btn('su', 70, 26, 13, '+')}${btn('giu', 70, 114, 13, '−')}${btn('sinistra', 26, 70, 13, '◀')}${btn('destra', 114, 70, 13, '▶')}${btn('centrale', 70, 70, 17, '●')}</svg>`;
+      return `<svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" fill="#efece6" stroke="#cfcabd" stroke-width="2"/>${btn('su', 70, 26, 13, '+')}${btn('giu', 70, 114, 13, '\u2212')}${btn('sinistra', 26, 70, 13, '\u25C0')}${btn('destra', 114, 70, 13, '\u25B6')}${btn('centrale', 70, 70, 17, '\u25CF')}</svg>`;
     }
 
     _render() {
       if (!this.shadowRoot || !this._c) return;
-      if (!this._hass) { this.shadowRoot.innerHTML = `<style>${CSS}</style><div class="card">Caricamento…</div>`; return; }
+      if (!this._hass) { this.shadowRoot.innerHTML = `<style>${CSS}</style><div class="card">Caricamento\u2026</div>`; return; }
       const rm = this._rm();
       const ri = REMOTES.findIndex((r) => r.id === rm.id);
       const mini = (r) => r && r.image ? `<div class="remo" data-a="rem" data-v="${r.id}" title="${esc(r.name)}" style="width:${Math.round(r.box[0] * 0.72)}px;height:${Math.round(r.box[1] * 0.72)}px"><img src="${esc(r.image)}" alt="" style="width:100%;height:100%;object-fit:contain;transform:scale(${r.zoom || 1})"></div>` : '';
@@ -316,7 +316,7 @@
       this._picker = { slot };
       const ov = document.createElement('div');
       ov.className = 'ov';
-      ov.innerHTML = `<div class="dlg"><div class="dh"><span>Aggiungi dispositivo</span><button data-a="close">×</button></div><input class="q" placeholder="Cerca per nome…" autocomplete="off"><div class="lst"></div></div>`;
+      ov.innerHTML = `<div class="dlg"><div class="dh"><span>Aggiungi dispositivo</span><button data-a="close">\u00D7</button></div><input class="q" placeholder="Cerca per nome\u2026" autocomplete="off"><div class="lst"></div></div>`;
       ov.addEventListener('click', (ev) => { if (ev.target === ov) this._closePicker(); });
       this.shadowRoot.appendChild(ov);
       this._ov = ov;
@@ -329,16 +329,16 @@
       this._picker = { info: true };
       const ov = document.createElement('div');
       ov.className = 'ov';
-      ov.innerHTML = `<div class="dlg"><div class="dh"><span>Come funziona</span><button data-a="close">×</button></div><div class="infb">
+      ov.innerHTML = `<div class="dlg"><div class="dh"><span>Come funziona</span><button data-a="close">\u00D7</button></div><div class="infb">
         <p>Qui scegli <b>cosa fa ogni tasto</b> dei tuoi telecomandi. Ogni modifica si salva da sola e vale subito.</p>
         <p><b>1. Telecomando.</b> I pulsanti in alto (IKEA 1, IKEA 2, 4 tasti) cambiano telecomando.</p>
         <p><b>2. Tasto.</b> Scegli il tasto dalle schede (o dalle colonne su desktop).</p>
-        <p><b>3. Tipo di pressione.</b> Ogni tasto ha più riquadri: 1 tocco, 2 tocchi, (3 tocchi sull'IKEA) e tenuto premuto. Ognuno fa una cosa diversa.</p>
-        <p><b>4. Dispositivi.</b> Con "+ Dispositivo" aggiungi le luci da comandare (anche più di una, vanno insieme). Con la × le togli. Se un riquadro è vuoto, quella pressione non fa niente.</p>
-        <p><b>5. Azione.</b> <b>Inverti</b>: se è accesa la spegne, se è spenta l'accende. <b>Accendi</b> e <b>Spegni</b>: fanno sempre quello. <b>Ciclo</b>: con più luci le accende una alla volta, poi le spegne una alla volta. <b>Se spento</b>: se il primo dispositivo è spento lo accende, altrimenti inverte gli altri.</p>
-        <p><b>🔒 Lucchetto.</b> Ogni riquadro è bloccato, così non cambi nulla per sbaglio. Tocca il lucchetto per sbloccarlo e modificare; quando ricarichi la pagina torna bloccato.</p>
-        <p><b>▶ Prova</b> esegue subito il riquadro, senza usare il telecomando.</p>
-        <p><b>Da sapere.</b> Sull'IKEA il singolo tocco parte dopo circa mezzo secondo, perché aspetta se premi di nuovo. Sul 4 tasti il tenuto premuto va tenuto circa 2 secondi.</p>
+        <p><b>3. Tipo di pressione.</b> Ogni tasto ha pi\u00F9 riquadri: 1 tocco, 2 tocchi, (3 tocchi sull'IKEA) e tenuto premuto. Ognuno fa una cosa diversa.</p>
+        <p><b>4. Dispositivi.</b> Con "+ Dispositivo" aggiungi le luci da comandare (anche pi\u00F9 di una, vanno insieme). Con la \u00D7 le togli. Se un riquadro \u00E8 vuoto, quella pressione non fa niente.</p>
+        <p><b>5. Azione.</b> <b>Inverti</b>: se \u00E8 accesa la spegne, se \u00E8 spenta l'accende. <b>Accendi</b> e <b>Spegni</b>: fanno sempre quello. <b>Ciclo</b>: con pi\u00F9 luci le accende una alla volta, poi le spegne una alla volta. <b>Se spento</b>: se il primo dispositivo \u00E8 spento lo accende, altrimenti inverte gli altri.</p>
+        <p><b>\uD83D\uDD12 Lucchetto.</b> Ogni riquadro \u00E8 bloccato, cos\u00EC non cambi nulla per sbaglio. Tocca il lucchetto per sbloccarlo e modificare; quando ricarichi la pagina torna bloccato.</p>
+        <p><b>\u25B6 Prova</b> esegue subito il riquadro, senza usare il telecomando.</p>
+        <p><b>Da sapere.</b> Sull'IKEA il singolo tocco parte dopo circa mezzo secondo, perch\u00E9 aspetta se premi di nuovo. Sul 4 tasti il tenuto premuto va tenuto circa 2 secondi.</p>
       </div></div>`;
       ov.addEventListener('click', (ev) => { if (ev.target === ov) this._closePicker(); });
       this.shadowRoot.appendChild(ov);

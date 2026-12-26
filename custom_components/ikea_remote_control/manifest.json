@@ -1,7 +1,7 @@
 {
   "domain": "ikea_remote_control",
   "name": "IKEA Remote Control",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "documentation": "https://github.com/IgorPapusa/RemotoControl-Ikea-Card",
   "issue_tracker": "https://github.com/IgorPapusa/RemotoControl-Ikea-Card/issues",
   "codeowners": [
